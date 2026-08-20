@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-green: #2ead5e;
+  --brand-green-dark: #006837;
+  --brand-green-deep: #004d25;
+  --brand-charcoal: #1a1a2e;
+  --brand-brown: #3d2314;
+  --brand-cream: #f7f8fa;
+  --brand-gray: #6b7280;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-brand-charcoal antialiased;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    @apply px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+  }
+
+  .container-max {
+    @apply mx-auto max-w-7xl;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-brand-charcoal transition-colors placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20;
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-brand-green;
+  }
+
+  .section-title {
+    @apply text-balance text-3xl font-bold tracking-tight text-brand-charcoal sm:text-4xl lg:text-[2.75rem] lg:leading-tight;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-balance text-lg leading-relaxed text-gray-600;
+  }
+
+  .platform-card {
+    @apply relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_8px_40px_rgba(46,173,94,0.12)];
+  }
+
+  .stat-number {
+    @apply text-5xl font-bold tracking-tight text-brand-green sm:text-6xl lg:text-7xl;
+  }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
