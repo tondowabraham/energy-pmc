@@ -10,11 +10,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://energy-ympc.vercel.app"),
-  title: `${siteConfig.name} | Young Professional Mentoring Circle`,
-  description: siteConfig.description,
+  title: `${siteConfig.name} (${siteConfig.cohort}) | Young Professional Mentoring Circle`,
+  description: siteConfig.heroSubtext,
   openGraph: {
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: `${siteConfig.name} (${siteConfig.cohort}) | Industry Leading Mentoring`,
+    description: siteConfig.heroSubtext,
     images: ["/images/hero-logo.png"],
     type: "website",
   },

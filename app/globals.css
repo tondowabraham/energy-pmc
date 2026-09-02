@@ -7,6 +7,9 @@
   --brand-green-dark: #006837;
   --brand-green-deep: #004d25;
   --brand-charcoal: #1a1a2e;
+  --brand-midnight: #120d26;
+  --brand-dark: #0e091e;
+  --brand-cyan: #00c2d1;
   --brand-brown: #3d2314;
   --brand-cream: #f7f8fa;
   --brand-gray: #6b7280;
@@ -17,7 +20,7 @@ html {
 }
 
 body {
-  @apply bg-white text-brand-charcoal antialiased;
+  @apply bg-[#0e091e] text-brand-charcoal antialiased selection:bg-brand-green/30 selection:text-white;
 }
 
 @layer utilities {
@@ -32,35 +35,63 @@ body {
   .container-max {
     @apply mx-auto max-w-7xl;
   }
+
+  .bg-radial-hero {
+    background: radial-gradient(circle at 80% 20%, rgba(46, 173, 94, 0.15) 0%, rgba(18, 13, 38, 0) 50%),
+                radial-gradient(circle at 20% 60%, rgba(0, 194, 209, 0.12) 0%, rgba(14, 9, 30, 0) 50%);
+  }
+
+  .bg-dark-mesh {
+    background-color: #0e091e;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(30, 22, 66, 0.6) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(46, 173, 94, 0.1) 0px, transparent 50%);
+  }
 }
 
 @layer components {
-  .input-field {
-    @apply w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-brand-charcoal transition-colors placeholder:text-gray-400 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/20;
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-green/40 bg-brand-green/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-green-accent backdrop-blur-md;
   }
 
-  .eyebrow {
-    @apply mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-brand-green;
+  .eyebrow-pill-cyan {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-cyan backdrop-blur-md;
+  }
+
+  .eyebrow-pill-gradient {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-gradient-to-r from-brand-green/20 via-brand-cyan/20 to-brand-green/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur-md;
   }
 
   .section-title {
     @apply text-balance text-3xl font-bold tracking-tight text-brand-charcoal sm:text-4xl lg:text-[2.75rem] lg:leading-tight;
   }
 
+  .section-title-dark {
+    @apply text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight;
+  }
+
   .section-subtitle {
     @apply mt-4 text-balance text-lg leading-relaxed text-gray-600;
+  }
+
+  .section-subtitle-dark {
+    @apply mt-4 text-balance text-lg leading-relaxed text-gray-300;
   }
 
   .platform-card {
     @apply relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_8px_40px_rgba(46,173,94,0.12)];
   }
 
+  .glass-card-dark {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-brand-cardDark/80 backdrop-blur-md transition-all duration-300 hover:border-brand-green/40 hover:shadow-glow;
+  }
+
   .stat-number {
-    @apply text-5xl font-bold tracking-tight text-brand-green sm:text-6xl lg:text-7xl;
+    @apply text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl;
   }
 
   .marquee-track {
-    animation: marquee 30s linear infinite;
+    animation: marquee 35s linear infinite;
   }
 
   @keyframes marquee {

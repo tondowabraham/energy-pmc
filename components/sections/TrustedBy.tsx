@@ -4,20 +4,23 @@ export function TrustedBy() {
   const items = [...trustedBy.partners, ...trustedBy.partners];
 
   return (
-    <section className="border-b border-gray-100 bg-white py-10">
+    <section className="relative border-y border-white/10 bg-[#120d26] py-8 overflow-hidden">
       <div className="container-max px-4 sm:px-6 lg:px-8">
-        <p className="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-gray-400">
+        <p className="mb-6 text-center text-xs font-bold uppercase tracking-widest text-white/50">
           {trustedBy.title}
         </p>
-        <div className="relative overflow-hidden">
-          <div className="marquee-track flex w-max items-center gap-16">
+
+        {/* Marquee with fade masks */}
+        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+          <div className="marquee-track flex w-max items-center gap-12 sm:gap-16">
             {items.map((partner, i) => (
-              <span
+              <div
                 key={`${partner}-${i}`}
-                className="whitespace-nowrap text-lg font-semibold text-gray-300 transition-colors hover:text-brand-green"
+                className="flex items-center gap-3 whitespace-nowrap text-sm sm:text-base font-semibold text-white/70 transition-colors hover:text-brand-green-accent"
               >
-                {partner}
-              </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-green/60" />
+                <span>{partner}</span>
+              </div>
             ))}
           </div>
         </div>

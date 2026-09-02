@@ -1,27 +1,35 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { TargetAudience } from "@/components/sections/TargetAudience";
+import { TrustedBy } from "@/components/sections/TrustedBy";
+import { Platform } from "@/components/sections/Platform";
+import { Engagement } from "@/components/sections/Engagement";
+import { CohortBanner } from "@/components/sections/CohortBanner";
 import { ProgramStructure } from "@/components/sections/ProgramStructure";
-import { Objectives } from "@/components/sections/Objectives";
 import { Themes } from "@/components/sections/Themes";
+import { Objectives } from "@/components/sections/Objectives";
+import { TargetAudience } from "@/components/sections/TargetAudience";
 import { Faculty } from "@/components/sections/Faculty";
-import { ApplyForm } from "@/components/sections/ApplyForm";
+import { About } from "@/components/sections/About";
+import { ApplyCta } from "@/components/sections/ApplyCta";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="overflow-hidden">
         <Hero />
-        <About />
-        <TargetAudience />
+        <TrustedBy />
+        <Platform />
+        <Engagement />
+        <CohortBanner />
         <ProgramStructure />
-        <Objectives />
         <Themes />
+        <Objectives />
+        <TargetAudience />
         <Faculty />
-        <ApplyForm />
+        <About />
+        <ApplyCta />
       </main>
       <Footer />
     </>
